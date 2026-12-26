@@ -110,7 +110,7 @@
   outline-offset: 2px;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1120px) {
   .menu-toggle {
     display: inline-flex;
   }
