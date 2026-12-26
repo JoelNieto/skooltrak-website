@@ -17,14 +17,16 @@ interface HeaderCopy {
 
 const COPY: Record<'en' | 'es', HeaderCopy> = {
   en: {
-    home: '/en#top',
+    home: '/en#inicio',
     homeLabel: 'Skooltrak home',
     navLabel: 'Main',
     links: [
-      { href: '/en#personas', label: "Who it's for" },
-      { href: '/en#platform', label: 'Platform' },
-      { href: '/en#safety', label: 'Safety' },
-      { href: '/en#start', label: 'Getting started' },
+      { href: '/en#avisos', label: 'Notices' },
+      { href: '/en#tienda', label: 'Store' },
+      { href: '/en#docentes', label: 'Teachers' },
+      { href: '/en#familias', label: 'Families' },
+      { href: '/en#seguridad', label: 'Safety' },
+      { href: '/en#funciones', label: 'Features' },
     ],
     switchHref: '/',
     switchLang: 'es',
@@ -40,10 +42,12 @@ const COPY: Record<'en' | 'es', HeaderCopy> = {
     homeLabel: 'Inicio de Skooltrak',
     navLabel: 'Principal',
     links: [
-      { href: '/#perfiles', label: 'Para quién es' },
-      { href: '/#plataforma', label: 'Plataforma' },
+      { href: '/#avisos', label: 'Avisos' },
+      { href: '/#tienda', label: 'Tienda' },
+      { href: '/#docentes', label: 'Docentes' },
+      { href: '/#familias', label: 'Familias' },
       { href: '/#seguridad', label: 'Seguridad' },
-      { href: '/#comenzar', label: 'Cómo empezar' },
+      { href: '/#funciones', label: 'Funciones' },
     ],
     switchHref: '/en',
     switchLang: 'en',

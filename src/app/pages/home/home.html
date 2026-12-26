@@ -1,0 +1,198 @@
+<app-site-header [lang]="lang" />
+
+<main>
+  <section class="hero" id="inicio">
+    <svg class="lanes" viewBox="0 0 1200 620" fill="none" aria-hidden="true">
+      <rect x="3" y="3" width="1600" height="900" rx="450" />
+      <rect x="93" y="93" width="1420" height="720" rx="360" />
+      <rect x="183" y="183" width="1240" height="540" rx="270" />
+    </svg>
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1>{{ copy.hero.title }}</h1>
+        <p class="lead">{{ copy.hero.text }}</p>
+        <div class="buttons">
+          <a class="button on-brand" [href]="mailto">{{ copy.hero.demo }}</a>
+          <a class="button outline" [href]="path + '#funciones'">{{ copy.hero.more }}</a>
+        </div>
+      </div>
+      <figure class="hero-trako">
+        <img src="/trako/run.svg" alt="" width="860" height="860" fetchpriority="high" />
+        <figcaption>{{ copy.hero.trako }}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="avisos">
+    <div class="wrap notices">
+      <div class="text">
+        <h2>{{ copy.notices.title }}</h2>
+        <p class="lead">{{ copy.notices.text }}</p>
+        <ul class="points">
+          @for (point of copy.notices.points; track point) {
+            <li>{{ point }}</li>
+          }
+        </ul>
+      </div>
+      <div>
+        <app-notice-screen role="img" [attr.aria-label]="copy.notices.alt" />
+        @if (copy.screensNote) {
+          <p class="note">{{ copy.screensNote }}</p>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section raised" id="tienda">
+    <div class="wrap">
+      <div class="text">
+        <h2>{{ copy.store.title }}</h2>
+        <p class="lead">{{ copy.store.text }}</p>
+      </div>
+      <app-orders-screen class="wide" role="img" [attr.aria-label]="copy.store.alt" />
+      <dl class="facts">
+        @for (item of copy.store.items; track item.title) {
+          <div>
+            <dt>{{ item.title }}</dt>
+            <dd>{{ item.text }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="docentes">
+    <div class="wrap teachers">
+      <div class="text">
+        <h2>{{ copy.teachers.title }}</h2>
+        <p class="lead">{{ copy.teachers.text }}</p>
+      </div>
+      <app-gradebook-screen role="img" [attr.aria-label]="copy.teachers.alt" />
+      <dl class="facts stacked">
+        @for (item of copy.teachers.items; track item.title) {
+          <div>
+            <dt>{{ item.title }}</dt>
+            <dd>{{ item.text }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section tint" id="familias">
+    <div class="wrap">
+      <div class="families">
+        <div class="statement">
+          <img src="/trako/tablet.svg" alt="" width="860" height="880" loading="lazy" />
+          <app-statement-screen role="img" [attr.aria-label]="copy.families.alt" />
+        </div>
+        <div class="text">
+          <h2>{{ copy.families.title }}</h2>
+          <p class="lead">{{ copy.families.text }}</p>
+        </div>
+      </div>
+      <dl class="facts">
+        @for (item of copy.families.items; track item.title) {
+          <div>
+            <dt>{{ item.title }}</dt>
+            <dd>{{ item.text }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section night" id="seguridad">
+    <div class="wrap safety">
+      <div>
+        <div class="text">
+          <h2>{{ copy.safety.title }}</h2>
+          <p class="lead">{{ copy.safety.text }}</p>
+        </div>
+        <dl class="facts pairs">
+          @for (item of copy.safety.items; track item.title) {
+            <div>
+              <dt>{{ item.title }}</dt>
+              <dd>{{ item.text }}</dd>
+            </div>
+          }
+        </dl>
+      </div>
+      <img src="/trako/teen-point.svg" alt="" width="920" height="1010" loading="lazy" />
+    </div>
+  </section>
+
+  <section class="section" id="funciones">
+    <div class="wrap">
+      <div class="features-head">
+        <h2>{{ copy.features.title }}</h2>
+        <p class="legend"><span class="dot"></span>{{ copy.features.legend }}</p>
+      </div>
+      <div class="features">
+        @for (group of copy.features.groups; track group.title) {
+          <div>
+            <h3>{{ group.title }}</h3>
+            <ul>
+              @for (item of group.items; track item.text) {
+                <li>
+                  {{ item.text }}
+                  @if (item.isNew) {
+                    <span class="dot" role="img" [attr.aria-label]="copy.features.newLabel"></span>
+                  }
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section raised" id="comenzar">
+    <div class="wrap start">
+      <div class="text">
+        <h2>{{ copy.start.title }}</h2>
+        <p class="lead">{{ copy.start.text }}</p>
+      </div>
+      <ol>
+        @for (step of copy.start.steps; track step.title; let i = $index) {
+          <li>
+            <span class="step" aria-hidden="true">{{ i + 1 }}</span>
+            <div>
+              <h3>{{ step.title }}</h3>
+              <p>{{ step.text }}</p>
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="demo" id="demo">
+    <div class="wrap demo-grid">
+      <div class="text">
+        <h2>{{ copy.demo.title }}</h2>
+        <p class="lead">{{ copy.demo.text }}</p>
+        <div class="buttons">
+          <a class="button on-brand" [href]="mailto">{{ copy.demo.button }}</a>
+          <a class="plain" [href]="mailto">{{ email }}</a>
+        </div>
+      </div>
+      <img src="/trako/jump.svg" alt="" width="860" height="880" loading="lazy" />
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <img src="/skooltrak-logo.svg" alt="Skooltrak" width="138" height="28" />
+      <p>{{ copy.footer.text }}</p>
+    </div>
+    <nav [attr.aria-label]="copy.footer.navLabel">
+      <a [href]="mailto">{{ email }}</a>
+      <a href="https://app.skooltrak.com">{{ copy.footer.signIn }}</a>
+    </nav>
+    <p>© 2026 Skooltrak</p>
+  </div>
+</footer>

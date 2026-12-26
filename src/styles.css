@@ -1,28 +1,92 @@
+:root {
+  --brand: #1d4ed8;
+  --brand-strong: #1e40af;
+  --brand-line: #3d69e2;
+  --brand-subtle: #eef2fd;
+  --accent: #f97316;
+  --ink: #0b1530;
+  --ink-body: #26314f;
+  --ink-muted: #475069;
+  --surface: #ffffff;
+  --surface-raised: #f4f6fb;
+  --line: #dce2ef;
+  --success: #15803d;
+  --warning: #a16207;
+  --danger: #b91c1c;
+  --display: 'Space Grotesk', 'Geist', sans-serif;
+  --gutter: clamp(20px, 4vw, 40px);
+}
+
 html {
   color-scheme: light;
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 body {
   margin: 0;
-  background: #ffffff;
-  color: #0b1530;
-  font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--surface);
+  color: var(--ink);
+  font-family:
+    'Geist',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 h1,
 h2,
 h3,
 p,
-ul {
+ul,
+ol,
+dl,
+dd,
+figure {
   margin: 0;
 }
-ul {
+ul,
+ol {
   padding: 0;
   list-style: none;
 }
 a {
-  color: #1d4ed8;
+  color: var(--brand);
 }
 a:hover {
-  color: #1e40af;
+  color: var(--brand-strong);
+}
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+/* Product screens (src/app/screens) share these. */
+.screen {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink);
+}
+.screen-title {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 24px;
+}
+.muted {
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+.num {
+  font-variant-numeric: tabular-nums;
 }

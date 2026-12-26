@@ -1,9 +1,18 @@
 import { Routes } from '@angular/router';
-import { HomeEn } from './pages/home-en/home-en';
-import { HomeEs } from './pages/home-es/home-es';
+import { Home } from './pages/home/home';
 
 export const routes: Routes = [
-  { path: '', component: HomeEs, title: 'Skooltrak — todo su colegio, en la misma pista' },
-  { path: 'en', component: HomeEn, title: 'Skooltrak — your whole school, on the same track' },
+  {
+    path: '',
+    component: Home,
+    data: { lang: 'es' },
+    title: 'Skooltrak: mensajes, notas y cuentas del colegio en un solo lugar',
+  },
+  {
+    path: 'en',
+    component: Home,
+    data: { lang: 'en' },
+    title: 'Skooltrak: school messages, grades and accounts in one place',
+  },
   { path: '**', redirectTo: '' },
 ];
