@@ -248,12 +248,6 @@ dt {
   margin-top: 40px;
 }
 
-.new {
-  flex: none;
-  font-size: 13px;
-  font-weight: 600;
-  color: #c2410c;
-}
 .features {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -265,9 +259,6 @@ dt {
   border-bottom: 2px solid var(--ink);
 }
 .features li {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
   padding: 11px 0;
   border-bottom: 1px solid var(--line);
   font-size: 15px;

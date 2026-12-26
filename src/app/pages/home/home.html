@@ -132,13 +132,8 @@
           <div>
             <h3>{{ group.title }}</h3>
             <ul>
-              @for (item of group.items; track item.text) {
-                <li>
-                  {{ item.text }}
-                  @if (item.isNew) {
-                    <span class="new">{{ copy.features.newLabel }}</span>
-                  }
-                </li>
+              @for (item of group.items; track item) {
+                <li>{{ item }}</li>
               }
             </ul>
           </div>

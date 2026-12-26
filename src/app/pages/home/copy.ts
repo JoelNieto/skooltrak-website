@@ -16,8 +16,7 @@ export interface HomeCopy {
   safety: { title: string; text: string; items: Item[] };
   features: {
     title: string;
-    newLabel: string;
-    groups: { title: string; items: { text: string; isNew?: boolean }[] }[];
+    groups: { title: string; items: string[] }[];
   };
   start: { title: string; text: string; steps: Item[] };
   demo: { title: string; text: string; button: string; subject: string; trako: string };
@@ -48,7 +47,7 @@ export const COPY: Record<Lang, HomeCopy> = {
       alt: 'Aviso sobre la gira al Biomuseo: 24 de 28 familias confirmaron la lectura y cuatro faltan por confirmar.',
     },
     store: {
-      title: 'La tienda del colegio, ahora con pedidos, inventario y entregas',
+      title: 'La tienda del colegio, con pedidos, inventario y entregas',
       text: 'Cada colegio abre su propia tienda de uniformes, útiles y entradas, y la pausa cuando lo necesite. El equipo de la tienda ve cada pedido, de nuevo a entregado.',
       items: [
         {
@@ -70,7 +69,7 @@ export const COPY: Record<Lang, HomeCopy> = {
     },
     teachers: {
       title: 'Las notas se escriben en una tabla y se publican cuando están listas',
-      text: 'El nuevo libro de calificaciones calcula el promedio con los pesos de cada categoría. Las familias no ven los borradores.',
+      text: 'El libro de calificaciones calcula el promedio con los pesos de cada categoría. Las familias no ven los borradores.',
       items: [
         {
           title: 'Correcciones con historial',
@@ -130,47 +129,46 @@ export const COPY: Record<Lang, HomeCopy> = {
     },
     features: {
       title: 'Todo lo que incluye',
-      newLabel: 'Nuevo',
       groups: [
         {
           title: 'Comunicación',
           items: [
-            { text: 'Canales por colegio, nivel, grupo y curso' },
-            { text: 'Confirmación de lectura' },
-            { text: 'Mensajes directos con las familias' },
-            { text: 'Buzón del personal', isNew: true },
-            { text: 'Horario de atención de cada docente' },
+            'Canales por colegio, nivel, grupo y curso',
+            'Confirmación de lectura',
+            'Mensajes directos con las familias',
+            'Buzón del personal',
+            'Horario de atención de cada docente',
           ],
         },
         {
           title: 'Clases y notas',
           items: [
-            { text: 'Planes de estudio, grupos y horarios' },
-            { text: 'Página de cada curso' },
-            { text: 'Tareas, entregas y pruebas en línea' },
-            { text: 'Preguntas dentro de cada tarea' },
-            { text: 'Libro de calificaciones', isNew: true },
-            { text: 'Asistencia, hábitos y aptitudes' },
+            'Planes de estudio, grupos y horarios',
+            'Página de cada curso',
+            'Tareas, entregas y pruebas en línea',
+            'Preguntas dentro de cada tarea',
+            'Libro de calificaciones',
+            'Asistencia, hábitos y aptitudes',
           ],
         },
         {
           title: 'Estudiantes y docentes',
           items: [
-            { text: 'Perfil del estudiante', isNew: true },
-            { text: 'Salud y contactos de emergencia' },
-            { text: 'Perfil del docente' },
-            { text: 'Fotos oficiales y consentimiento' },
-            { text: 'Importación desde archivos CSV' },
+            'Perfil del estudiante',
+            'Salud y contactos de emergencia',
+            'Perfil del docente',
+            'Fotos oficiales y consentimiento',
+            'Importación desde archivos CSV',
           ],
         },
         {
           title: 'Cobros y tienda',
           items: [
-            { text: 'Cuenta familiar', isNew: true },
-            { text: 'Cargos por plan, grupo o estudiante' },
-            { text: 'Registro de ACH, transferencias y Yappy' },
-            { text: 'Tienda con inventario por talla', isNew: true },
-            { text: 'Entradas digitales para eventos', isNew: true },
+            'Cuenta familiar',
+            'Cargos por plan, grupo o estudiante',
+            'Registro de ACH, transferencias y Yappy',
+            'Tienda con inventario por talla',
+            'Entradas digitales para eventos',
           ],
         },
       ],
@@ -228,7 +226,7 @@ export const COPY: Record<Lang, HomeCopy> = {
       alt: 'A notice about a trip to the Biomuseo: 24 of 28 families confirmed reading it and four have yet to confirm.',
     },
     store: {
-      title: 'The school store, now with orders, stock and delivery',
+      title: 'The school store, with orders, stock and delivery',
       text: 'Each school opens its own store for uniforms, supplies and tickets, and pauses it when needed. The store team follows every order from new to delivered.',
       items: [
         {
@@ -249,7 +247,7 @@ export const COPY: Record<Lang, HomeCopy> = {
     },
     teachers: {
       title: 'Type grades into a table, publish them when they are ready',
-      text: 'The new gradebook works out the average using the weight of each category. Families never see drafts.',
+      text: 'The gradebook works out the average using the weight of each category. Families never see drafts.',
       items: [
         {
           title: 'Corrections keep a history',
@@ -309,47 +307,46 @@ export const COPY: Record<Lang, HomeCopy> = {
     },
     features: {
       title: 'Everything included',
-      newLabel: 'New',
       groups: [
         {
           title: 'Communication',
           items: [
-            { text: 'Channels by school, level, group and course' },
-            { text: 'Read confirmations' },
-            { text: 'Direct messages with families' },
-            { text: 'Shared inbox for the school office', isNew: true },
-            { text: 'Office hours for each teacher' },
+            'Channels by school, level, group and course',
+            'Read confirmations',
+            'Direct messages with families',
+            'Shared inbox for the school office',
+            'Office hours for each teacher',
           ],
         },
         {
           title: 'Classes and grades',
           items: [
-            { text: 'Study plans, groups and timetables' },
-            { text: 'A page for each course' },
-            { text: 'Assignments, hand-ins and online quizzes' },
-            { text: 'Questions inside each assignment' },
-            { text: 'Gradebook', isNew: true },
-            { text: 'Attendance, habits and aptitudes' },
+            'Study plans, groups and timetables',
+            'A page for each course',
+            'Assignments, hand-ins and online quizzes',
+            'Questions inside each assignment',
+            'Gradebook',
+            'Attendance, habits and aptitudes',
           ],
         },
         {
           title: 'Students and teachers',
           items: [
-            { text: 'Student profile', isNew: true },
-            { text: 'Health and emergency contacts' },
-            { text: 'Teacher profile' },
-            { text: 'Official photos and consent' },
-            { text: 'Import from CSV files' },
+            'Student profile',
+            'Health and emergency contacts',
+            'Teacher profile',
+            'Official photos and consent',
+            'Import from CSV files',
           ],
         },
         {
           title: 'Billing and store',
           items: [
-            { text: 'Family account', isNew: true },
-            { text: 'Charges by plan, group or student' },
-            { text: 'Records of ACH, transfers and Yappy' },
-            { text: 'Store with stock by size', isNew: true },
-            { text: 'Digital event tickets', isNew: true },
+            'Family account',
+            'Charges by plan, group or student',
+            'Records of ACH, transfers and Yappy',
+            'Store with stock by size',
+            'Digital event tickets',
           ],
         },
       ],
