@@ -7,13 +7,14 @@ import { Component } from '@angular/core';
     <div class="screen" lang="es" aria-hidden="true">
       <div class="head">
         <span class="screen-title">Pedidos</span>
-        <span class="muted">Tienda abierta</span>
+        <span class="open">Abierta</span>
       </div>
       <div class="board">
         @for (column of columns; track column.title) {
           <div class="column">
             <p class="column-title">
-              {{ column.title }} <span class="muted">{{ column.orders.length }}</span>
+              <i [style.background]="column.color"></i>{{ column.title }}
+              <span class="muted">{{ column.orders.length }}</span>
             </p>
             @for (order of column.orders; track order.id) {
               <div class="order">
@@ -98,12 +99,28 @@ import { Component } from '@angular/core';
         display: none;
       }
     }
+    .column-title i {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      margin-right: 8px;
+      border-radius: 50%;
+    }
+    .open {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #e6f4ea;
+      color: #166534;
+      font-size: 13px;
+      font-weight: 600;
+    }
   `,
 })
 export class OrdersScreen {
   protected readonly columns = [
     {
       title: 'Nuevos',
+      color: 'var(--accent)',
       orders: [
         {
           id: 1048,
@@ -123,6 +140,7 @@ export class OrdersScreen {
     },
     {
       title: 'Preparando',
+      color: 'var(--brand)',
       orders: [
         {
           id: 1045,
@@ -131,10 +149,18 @@ export class OrdersScreen {
           total: '$41.00',
           delivery: 'Salón 4.° B',
         },
+        {
+          id: 1044,
+          child: 'José Quintero',
+          lines: 'Útiles básicos',
+          total: '$32.00',
+          delivery: 'Retiro',
+        },
       ],
     },
     {
       title: 'Listos para retirar',
+      color: 'var(--success)',
       orders: [
         {
           id: 1041,
@@ -148,6 +174,7 @@ export class OrdersScreen {
     },
     {
       title: 'Entregados hoy',
+      color: 'var(--ink-muted)',
       orders: [
         {
           id: 1036,

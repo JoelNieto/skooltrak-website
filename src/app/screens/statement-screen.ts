@@ -10,7 +10,10 @@ import { Component } from '@angular/core';
         <p class="screen-title">Estado de cuenta</p>
       </div>
       @for (group of groups; track group.title) {
-        <p class="group">{{ group.title }}</p>
+        <p class="group">
+          <span class="avatar" [class]="group.tone">{{ group.initials }}</span
+          >{{ group.title }}
+        </p>
         @for (charge of group.charges; track charge.title) {
           <div class="charge">
             <span
@@ -66,12 +69,19 @@ import { Component } from '@angular/core';
       font-weight: 600;
       font-size: 16px;
     }
+    .group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
   `,
 })
 export class StatementScreen {
   protected readonly groups = [
     {
       title: 'Mateo · 4.° B',
+      initials: 'MC',
+      tone: '',
       charges: [
         {
           title: 'Mensualidad de abril',
@@ -89,6 +99,8 @@ export class StatementScreen {
     },
     {
       title: 'Lucía · Kínder',
+      initials: 'LC',
+      tone: 'sun',
       charges: [
         {
           title: 'Mensualidad de abril',

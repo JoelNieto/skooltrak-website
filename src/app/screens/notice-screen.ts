@@ -6,7 +6,13 @@ import { Component } from '@angular/core';
   template: `
     <div class="screen" lang="es" aria-hidden="true">
       <div class="post">
-        <p class="muted">Familias de 4.° B · Prof. Rivera · hoy, 9:41 a. m.</p>
+        <div class="author">
+          <span class="avatar night">MR</span>
+          <p>
+            <strong>Prof. Rivera</strong
+            ><span class="muted">Familias de 4.° B · hoy, 9:41 a. m.</span>
+          </p>
+        </div>
         <p class="message">
           Gira al Biomuseo este viernes. La salida es a las 8:00 a. m. Los estudiantes deben traer
           almuerzo, agua y el uniforme de educación física.
@@ -22,10 +28,15 @@ import { Component } from '@angular/core';
       <ul>
         @for (person of pending; track person.name) {
           <li>
-            <span
-              >{{ person.name }}<span class="muted"> · acudiente de {{ person.child }}</span></span
+            <span class="who"
+              ><span class="avatar" [class]="person.tone">{{ person.initials }}</span
+              ><span
+                >{{ person.name }}<span class="muted">Acudiente de {{ person.child }}</span></span
+              ></span
             >
-            <span class="muted">{{ person.state }}</span>
+            <span class="state" [class.unread]="!person.read">{{
+              person.read ? 'Leyó, sin confirmar' : 'Sin leer'
+            }}</span>
           </li>
         }
       </ul>
@@ -86,13 +97,36 @@ import { Component } from '@angular/core';
     li > :last-child {
       flex: none;
     }
+    .author,
+    .who {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .author .muted,
+    .who .muted {
+      display: block;
+    }
+    .message {
+      margin-top: 16px;
+    }
+    li {
+      align-items: center;
+    }
+    .state {
+      color: var(--warning);
+      font-size: 13px;
+    }
+    .state.unread {
+      color: var(--ink-muted);
+    }
   `,
 })
 export class NoticeScreen {
   protected readonly pending = [
-    { name: 'Marta Him', child: 'Diego Morales', state: 'Leyó, sin confirmar' },
-    { name: 'Raúl Batista', child: 'Camila Batista', state: 'Leyó, sin confirmar' },
-    { name: 'Yessenia Ortega', child: 'Luis Rodríguez', state: 'Sin leer' },
-    { name: 'Iván Tuñón', child: 'Sara Tuñón', state: 'Sin leer' },
+    { name: 'Marta Him', initials: 'MH', tone: 'sun', child: 'Diego Morales', read: true },
+    { name: 'Raúl Batista', initials: 'RB', tone: '', child: 'Camila Batista', read: true },
+    { name: 'Yessenia Ortega', initials: 'YO', tone: 'leaf', child: 'Luis Rodríguez', read: false },
+    { name: 'Iván Tuñón', initials: 'IT', tone: 'sun', child: 'Sara Tuñón', read: false },
   ];
 }

@@ -87,6 +87,31 @@ a:hover {
   color: var(--ink-muted);
   font-size: 13px;
 }
+.avatar {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--brand-subtle);
+  color: var(--brand);
+}
+.avatar.sun {
+  background: #fff1e3;
+  color: #9a3412;
+}
+.avatar.leaf {
+  background: #e6f4ea;
+  color: #166534;
+}
+.avatar.night {
+  background: var(--ink);
+  color: #fff;
+}
 .num {
   font-variant-numeric: tabular-nums;
 }

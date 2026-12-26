@@ -16,10 +16,10 @@
           <a class="button outline" [href]="path + '#funciones'">{{ copy.hero.more }}</a>
         </div>
       </div>
-      <figure class="hero-trako">
-        <img src="/trako/run.svg" alt="" width="860" height="860" fetchpriority="high" />
-        <figcaption>{{ copy.hero.trako }}</figcaption>
-      </figure>
+      <div class="hero-screen">
+        <app-home-screen role="img" [attr.aria-label]="copy.hero.alt" />
+        <img src="/trako/run.svg" alt="" width="860" height="860" />
+      </div>
     </div>
   </section>
 
@@ -45,9 +45,12 @@
 
   <section class="section raised" id="tienda">
     <div class="wrap">
-      <div class="text">
-        <h2>{{ copy.store.title }}</h2>
-        <p class="lead">{{ copy.store.text }}</p>
+      <div class="store-head">
+        <div class="text">
+          <h2>{{ copy.store.title }}</h2>
+          <p class="lead">{{ copy.store.text }}</p>
+        </div>
+        <app-pickup-screen role="img" [attr.aria-label]="copy.store.pickupAlt" />
       </div>
       <app-orders-screen class="wide" role="img" [attr.aria-label]="copy.store.alt" />
       <dl class="facts">
@@ -63,42 +66,39 @@
 
   <section class="section" id="docentes">
     <div class="wrap teachers">
+      <app-gradebook-screen role="img" [attr.aria-label]="copy.teachers.alt" />
       <div class="text">
         <h2>{{ copy.teachers.title }}</h2>
         <p class="lead">{{ copy.teachers.text }}</p>
+        <dl class="facts stacked">
+          @for (item of copy.teachers.items; track item.title) {
+            <div>
+              <dt>{{ item.title }}</dt>
+              <dd>{{ item.text }}</dd>
+            </div>
+          }
+        </dl>
       </div>
-      <app-gradebook-screen role="img" [attr.aria-label]="copy.teachers.alt" />
-      <dl class="facts stacked">
-        @for (item of copy.teachers.items; track item.title) {
-          <div>
-            <dt>{{ item.title }}</dt>
-            <dd>{{ item.text }}</dd>
-          </div>
-        }
-      </dl>
     </div>
   </section>
 
   <section class="section tint" id="familias">
     <div class="wrap">
-      <div class="families">
-        <div class="statement">
-          <img src="/trako/tablet.svg" alt="" width="860" height="880" loading="lazy" />
-          <app-statement-screen role="img" [attr.aria-label]="copy.families.alt" />
-        </div>
-        <div class="text">
-          <h2>{{ copy.families.title }}</h2>
-          <p class="lead">{{ copy.families.text }}</p>
-        </div>
+      <div class="split">
+        <h2>{{ copy.families.title }}</h2>
+        <p class="lead">{{ copy.families.text }}</p>
       </div>
-      <dl class="facts">
-        @for (item of copy.families.items; track item.title) {
-          <div>
-            <dt>{{ item.title }}</dt>
-            <dd>{{ item.text }}</dd>
-          </div>
-        }
-      </dl>
+      <div class="families">
+        <app-statement-screen role="img" [attr.aria-label]="copy.families.alt" />
+        <dl class="facts stacked ruled">
+          @for (item of copy.families.items; track item.title) {
+            <div>
+              <dt>{{ item.title }}</dt>
+              <dd>{{ item.text }}</dd>
+            </div>
+          }
+        </dl>
+      </div>
     </div>
   </section>
 
@@ -118,16 +118,15 @@
           }
         </dl>
       </div>
-      <img src="/trako/teen-point.svg" alt="" width="920" height="1010" loading="lazy" />
+      <div class="arch">
+        <img src="/trako/teen-point.svg" alt="" width="920" height="1010" loading="lazy" />
+      </div>
     </div>
   </section>
 
   <section class="section" id="funciones">
     <div class="wrap">
-      <div class="features-head">
-        <h2>{{ copy.features.title }}</h2>
-        <p class="legend"><span class="dot"></span>{{ copy.features.legend }}</p>
-      </div>
+      <h2>{{ copy.features.title }}</h2>
       <div class="features">
         @for (group of copy.features.groups; track group.title) {
           <div>
@@ -137,7 +136,7 @@
                 <li>
                   {{ item.text }}
                   @if (item.isNew) {
-                    <span class="dot" role="img" [attr.aria-label]="copy.features.newLabel"></span>
+                    <span class="new">{{ copy.features.newLabel }}</span>
                   }
                 </li>
               }
@@ -178,7 +177,10 @@
           <a class="plain" [href]="mailto">{{ email }}</a>
         </div>
       </div>
-      <img src="/trako/jump.svg" alt="" width="860" height="880" loading="lazy" />
+      <figure>
+        <img src="/trako/jump.svg" alt="" width="860" height="880" loading="lazy" />
+        <figcaption>{{ copy.demo.trako }}</figcaption>
+      </figure>
     </div>
   </section>
 </main>
@@ -190,9 +192,14 @@
       <p>{{ copy.footer.text }}</p>
     </div>
     <nav [attr.aria-label]="copy.footer.navLabel">
-      <a [href]="mailto">{{ email }}</a>
+      @for (link of links; track link.href) {
+        <a [href]="link.href">{{ link.label }}</a>
+      }
       <a href="https://app.skooltrak.com">{{ copy.footer.signIn }}</a>
     </nav>
-    <p>© 2026 Skooltrak</p>
+    <div class="legal">
+      <span>© 2026 Skooltrak</span>
+      <a [href]="mailto">{{ email }}</a>
+    </div>
   </div>
 </footer>

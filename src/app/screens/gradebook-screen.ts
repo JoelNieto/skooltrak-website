@@ -38,6 +38,10 @@ import { Component } from '@angular/core';
           }
         </tbody>
       </table>
+      <p class="change">
+        <strong>Luis Rodríguez, Prueba 1: de 2.3 a 2.6</strong
+        ><span class="muted">Motivo: error en la suma · Prof. Rivera, hoy 10:12 a. m.</span>
+      </p>
     </div>
   `,
   styles: `
@@ -73,13 +77,14 @@ import { Component } from '@angular/core';
       font-weight: 500;
       font-size: 13px;
       color: var(--ink-muted);
-      vertical-align: top;
+      vertical-align: middle;
     }
     .buckets th {
       padding-block: 8px;
       background: var(--surface-raised);
     }
-    .buckets th[colspan] {
+    .buckets th[colspan],
+    .buckets th:last-child {
       border-left: 1px solid var(--line);
     }
     .name {
@@ -101,6 +106,17 @@ import { Component } from '@angular/core';
     }
     .average {
       font-weight: 600;
+    }
+    .change {
+      padding: 14px 20px;
+      border-top: 1px solid var(--line);
+      background: var(--brand-subtle);
+    }
+    .change strong {
+      font-weight: 600;
+    }
+    .change .muted {
+      display: block;
     }
     .low {
       color: var(--danger);
@@ -126,8 +142,11 @@ import { Component } from '@angular/core';
 export class GradebookScreen {
   protected readonly rows = [
     { name: 'Ana Castillo', scores: ['4.5', '4.7', '4.2', '4.4'], average: '4.4' },
+    { name: 'Camila Batista', scores: ['4.0', '4.4', '4.2', '4.5'], average: '4.2' },
     { name: 'Diego Morales', scores: ['3.8', 'EX', '3.6', '3.9'], average: '3.7' },
+    { name: 'José Quintero', scores: ['4.6', '4.2', '4.0', '4.1'], average: '4.2' },
     { name: 'Luis Rodríguez', scores: ['3.0', '3.0', '2.6', '3.4'], average: '2.8' },
+    { name: 'Sara Tuñón', scores: ['3.5', '3.9', '4.1', '3.7'], average: '3.9' },
     { name: 'Sofía Pérez', scores: ['4.8', '5.0', '4.7', '4.9'], average: '4.8' },
   ];
 }

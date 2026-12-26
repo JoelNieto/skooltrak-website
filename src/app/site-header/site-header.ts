@@ -15,7 +15,7 @@ interface HeaderCopy {
   closeMenu: string;
 }
 
-const COPY: Record<'en' | 'es', HeaderCopy> = {
+export const HEADER_COPY: Record<'en' | 'es', HeaderCopy> = {
   en: {
     home: '/en#inicio',
     homeLabel: 'Skooltrak home',
@@ -68,7 +68,7 @@ const COPY: Record<'en' | 'es', HeaderCopy> = {
 })
 export class SiteHeader {
   readonly lang = input.required<'en' | 'es'>();
-  protected readonly copy = computed(() => COPY[this.lang()]);
+  protected readonly copy = computed(() => HEADER_COPY[this.lang()]);
   protected readonly open = signal(false);
 
   protected toggle(): void {

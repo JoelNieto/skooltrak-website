@@ -7,21 +7,20 @@ interface Item {
 
 export interface HomeCopy {
   description: string;
-  hero: { title: string; text: string; demo: string; more: string; trako: string };
+  hero: { title: string; text: string; demo: string; more: string; alt: string };
   screensNote?: string;
   notices: { title: string; text: string; points: string[]; alt: string };
-  store: { title: string; text: string; items: Item[]; alt: string };
+  store: { title: string; text: string; items: Item[]; alt: string; pickupAlt: string };
   teachers: { title: string; text: string; items: Item[]; alt: string };
   families: { title: string; text: string; items: Item[]; alt: string };
   safety: { title: string; text: string; items: Item[] };
   features: {
     title: string;
-    legend: string;
     newLabel: string;
     groups: { title: string; items: { text: string; isNew?: boolean }[] }[];
   };
   start: { title: string; text: string; steps: Item[] };
-  demo: { title: string; text: string; button: string; subject: string };
+  demo: { title: string; text: string; button: string; subject: string; trako: string };
   footer: { text: string; navLabel: string; signIn: string };
 }
 
@@ -36,7 +35,7 @@ export const COPY: Record<Lang, HomeCopy> = {
       text: 'Skooltrak reemplaza los grupos de WhatsApp, las circulares en papel y las hojas de cálculo. Está hecho en Panamá para colegios de preescolar a 12.° grado.',
       demo: 'Agendar una demo',
       more: 'Ver las funciones',
-      trako: 'Él es Trako, nuestro gato solo. Aquí nunca corre solo.',
+      alt: 'Inicio de la administración: la jornada de hoy, tres pendientes y los números del colegio.',
     },
     notices: {
       title: 'Sepa qué familias ya leyeron el aviso',
@@ -66,6 +65,8 @@ export const COPY: Record<Lang, HomeCopy> = {
         },
       ],
       alt: 'Tablero de pedidos de la tienda con cuatro columnas: nuevos, preparando, listos para retirar y entregados hoy.',
+      pickupAlt:
+        'Pedido listo para retirar, con el código 4821 que la familia muestra en la tienda.',
     },
     teachers: {
       title: 'Las notas se escriben en una tabla y se publican cuando están listas',
@@ -129,26 +130,25 @@ export const COPY: Record<Lang, HomeCopy> = {
     },
     features: {
       title: 'Todo lo que incluye',
-      legend: 'Agregado o renovado en los últimos meses',
-      newLabel: 'nuevo',
+      newLabel: 'Nuevo',
       groups: [
         {
           title: 'Comunicación',
           items: [
-            { text: 'Canales por colegio, nivel, grupo y curso', isNew: true },
+            { text: 'Canales por colegio, nivel, grupo y curso' },
             { text: 'Confirmación de lectura' },
-            { text: 'Mensajes directos con las familias', isNew: true },
-            { text: 'Buzón del personal de la escuela', isNew: true },
-            { text: 'Horario de atención de cada docente', isNew: true },
+            { text: 'Mensajes directos con las familias' },
+            { text: 'Buzón del personal', isNew: true },
+            { text: 'Horario de atención de cada docente' },
           ],
         },
         {
           title: 'Clases y notas',
           items: [
             { text: 'Planes de estudio, grupos y horarios' },
-            { text: 'Página de cada curso', isNew: true },
+            { text: 'Página de cada curso' },
             { text: 'Tareas, entregas y pruebas en línea' },
-            { text: 'Preguntas dentro de cada tarea', isNew: true },
+            { text: 'Preguntas dentro de cada tarea' },
             { text: 'Libro de calificaciones', isNew: true },
             { text: 'Asistencia, hábitos y aptitudes' },
           ],
@@ -157,9 +157,9 @@ export const COPY: Record<Lang, HomeCopy> = {
           title: 'Estudiantes y docentes',
           items: [
             { text: 'Perfil del estudiante', isNew: true },
-            { text: 'Salud y contactos de emergencia', isNew: true },
-            { text: 'Perfil del docente', isNew: true },
-            { text: 'Fotos oficiales y consentimiento', isNew: true },
+            { text: 'Salud y contactos de emergencia' },
+            { text: 'Perfil del docente' },
+            { text: 'Fotos oficiales y consentimiento' },
             { text: 'Importación desde archivos CSV' },
           ],
         },
@@ -167,8 +167,8 @@ export const COPY: Record<Lang, HomeCopy> = {
           title: 'Cobros y tienda',
           items: [
             { text: 'Cuenta familiar', isNew: true },
-            { text: 'Cargos por plan, grupo o estudiante', isNew: true },
-            { text: 'Registro de ACH, transferencias y Yappy', isNew: true },
+            { text: 'Cargos por plan, grupo o estudiante' },
+            { text: 'Registro de ACH, transferencias y Yappy' },
             { text: 'Tienda con inventario por talla', isNew: true },
             { text: 'Entradas digitales para eventos', isNew: true },
           ],
@@ -198,6 +198,7 @@ export const COPY: Record<Lang, HomeCopy> = {
       text: 'La demo dura 30 minutos. Escríbanos el nombre del colegio y qué le gustaría resolver primero.',
       button: 'Agendar una demo',
       subject: 'Demo de Skooltrak',
+      trako: 'Él es Trako, nuestro gato solo. Aquí nunca corre solo.',
     },
     footer: {
       text: 'Gestión escolar y comunicación con las familias. Hecho en Panamá.',
@@ -213,7 +214,7 @@ export const COPY: Record<Lang, HomeCopy> = {
       text: 'Skooltrak replaces the WhatsApp groups, paper notices and spreadsheets. It is made in Panama for schools from preschool to 12th grade.',
       demo: 'Book a demo',
       more: 'See the features',
-      trako: 'Meet Trako, our coatí. In Panama they call him gato solo, but he never runs alone.',
+      alt: 'The administrator’s home: today’s classes, three things to do and the school’s numbers.',
     },
     screensNote: 'Product screens are shown in Spanish, the language of the app.',
     notices: {
@@ -244,6 +245,7 @@ export const COPY: Record<Lang, HomeCopy> = {
         },
       ],
       alt: 'Store orders board with four columns: new, preparing, ready for pickup and delivered today.',
+      pickupAlt: 'An order ready for pickup, with the code 4821 the family shows at the store.',
     },
     teachers: {
       title: 'Type grades into a table, publish them when they are ready',
@@ -307,26 +309,25 @@ export const COPY: Record<Lang, HomeCopy> = {
     },
     features: {
       title: 'Everything included',
-      legend: 'Added or rebuilt in recent months',
-      newLabel: 'new',
+      newLabel: 'New',
       groups: [
         {
           title: 'Communication',
           items: [
-            { text: 'Channels by school, level, group and course', isNew: true },
+            { text: 'Channels by school, level, group and course' },
             { text: 'Read confirmations' },
-            { text: 'Direct messages with families', isNew: true },
+            { text: 'Direct messages with families' },
             { text: 'Shared inbox for the school office', isNew: true },
-            { text: 'Office hours for each teacher', isNew: true },
+            { text: 'Office hours for each teacher' },
           ],
         },
         {
           title: 'Classes and grades',
           items: [
             { text: 'Study plans, groups and timetables' },
-            { text: 'A page for each course', isNew: true },
+            { text: 'A page for each course' },
             { text: 'Assignments, hand-ins and online quizzes' },
-            { text: 'Questions inside each assignment', isNew: true },
+            { text: 'Questions inside each assignment' },
             { text: 'Gradebook', isNew: true },
             { text: 'Attendance, habits and aptitudes' },
           ],
@@ -335,9 +336,9 @@ export const COPY: Record<Lang, HomeCopy> = {
           title: 'Students and teachers',
           items: [
             { text: 'Student profile', isNew: true },
-            { text: 'Health and emergency contacts', isNew: true },
-            { text: 'Teacher profile', isNew: true },
-            { text: 'Official photos and consent', isNew: true },
+            { text: 'Health and emergency contacts' },
+            { text: 'Teacher profile' },
+            { text: 'Official photos and consent' },
             { text: 'Import from CSV files' },
           ],
         },
@@ -345,8 +346,8 @@ export const COPY: Record<Lang, HomeCopy> = {
           title: 'Billing and store',
           items: [
             { text: 'Family account', isNew: true },
-            { text: 'Charges by plan, group or student', isNew: true },
-            { text: 'Records of ACH, transfers and Yappy', isNew: true },
+            { text: 'Charges by plan, group or student' },
+            { text: 'Records of ACH, transfers and Yappy' },
             { text: 'Store with stock by size', isNew: true },
             { text: 'Digital event tickets', isNew: true },
           ],
@@ -376,6 +377,7 @@ export const COPY: Record<Lang, HomeCopy> = {
       text: 'The demo takes 30 minutes. Write to us with the name of your school and what you would like to fix first.',
       button: 'Book a demo',
       subject: 'Skooltrak demo',
+      trako: 'Meet Trako, our coatí. In Panama they call him gato solo, but he never runs alone.',
     },
     footer: {
       text: 'School management and family communication. Made in Panama.',
